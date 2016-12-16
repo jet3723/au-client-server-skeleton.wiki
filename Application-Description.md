@@ -37,12 +37,13 @@ So now the project structure would created using two **git** commands. We will u
 - **git clone https://github.com/jet3723/au-client-skeleton.git client ** to create the Client.
 
 After these commands are complete you should see the following directory structure:
-├── README.md<br>
-├── client<br>
-│   ├── README.md<br>
-│   ├── aurelia_project<br>
-│   │   ├── aurelia.json
-│   │   ├── environments
+
+    ├── README.md<br>
+    ├── client<br>
+    │   ├── README.md<br>
+    │   ├── aurelia_project<br>
+    │   │   ├── aurelia.json
+    │   │   ├── environments
 │   │   │   ├── dev.js
 │   │   │   ├── prod.js
 │   │   │   └── stage.js
