@@ -2,10 +2,12 @@ I have elected to make modifications within branches and keep them their in orde
 
 <table>
   
-  <th>
-    <td>Branch Name</td>
-    <td>Latest Version</td>
-  <th>
+  <tr>
+    <th>
+      <td>Branch Name</td>
+      <td>Latest Version</td>
+    <th>
+  </tr>
   <tr>
     <td>Master</td>
     <td>1.0.0</td>
