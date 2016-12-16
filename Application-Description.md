@@ -141,14 +141,13 @@ So what files have been modified?
   * aurelia-fetch-client
   * whatwg-fetch
 - **/src/app.js is the client applications javascript implementation. The original Aurelia generated file looked like this.
-
-Original:
-    export class App {
+      
+    class App {
       constructor() {
-        this.message = 'Hello World!';
+        this.message = "Hello World!";
       }
     }
-      
+
 Not very exciting but effective for its intended purpose. It was my bright idea that the application should do MORE. So now the file looks like this.
 
 New and Improved:
