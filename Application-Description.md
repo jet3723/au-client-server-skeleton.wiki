@@ -142,44 +142,78 @@ So what files have been modified?
   * whatwg-fetch
 - **/src/app.js is the client applications javascript implementation. The original Aurelia generated file looked like this.
       
-    class App {
-      constructor() {
-        this.message = "Hello World!";
-      }
-    }
+          export class App {
+            constructor() {
+              this.message = "Hello World!";
+            }
+          }
 
 Not very exciting but effective for its intended purpose. It was my bright idea that the application should do MORE. So now the file looks like this.
 
 New and Improved:
 
-    import {inject} from 'aurelia-framework';
-    import {HttpClient} from 'aurelia-fetch-client';
-    
-    @inject(HttpClient)
-    export class App {
-      constructor(http) {
-        this.http = http;
-        this.message = 'Hello World! - Welcome to the Aurelia Client Skeleton';
-        this.apiresp = '';
+      import {inject} from 'aurelia-framework';
+      import {HttpClient} from 'aurelia-fetch-client';
+      
+      @inject(HttpClient)
+      export class App {
+        constructor(http) {
+          this.http = http;
+          this.message = 'Hello World! - Welcome to the Aurelia Client Skeleton';
+          this.apiresp = '';
+        }
+  
+        doapi() {
+          console.log('doing api baby');
+        
+          this.http.fetch('http://localhost:9000/api/testme')
+            .then(response => response.json())
+            .then(data => {
+              this.apiresp = JSON.stringify(data);
+            });
+        }
+       
+        doclear() {
+          this.apiresp = '';
+        }
       }
-
-      doapi() {
-        console.log('doing api baby');
-    
-        this.http.fetch('http://localhost:9000/api/testme')
-          .then(response => response.json())
-          .then(data => {
-            this.apiresp = JSON.stringify(data);
-          });
-      }
-     
-      doclear() {
-        this.apiresp = '';
-      }
-    }
 
 Oooh! Ahhh! What are we looking at here?
 
+First, we wanted to be able to do web service calls to the backend. In order to do that we need an HttpClient which we instantiate and inject into our application class.
 
+Next, we needed the traditional "Hello World" message so we create that string as a attribute of the class. And we also wanted to be able to save the results returned from the web service call. So we create a class attribute called **apiresp** and initialize it to an empty string.
 
+The next item on our agenda was to be able to make a web service call to the backend based upon the user telling us to do so. In order to do that we have created a function on the class called **doapi()**. This function will be called by the client UI when the user activates the button on the UI. This function will then create the web service Http call to the server and execute it. Once the response has been sent back by the backend the response will be turned into a JSON string and saved in the apiresp attribute of the class. You might think, this is nice, but HOW does it show up on the UI? We will answer that question when we review the **app.html** file.
+
+Lastly, we wanted the user to be able clear the response returned by the backend and not show it on the UI any longer. This is accomplished with the application class function **doclear()**. Look at how simple this is...just set the **apiresp** to an empty string? Can it really be this easy!? The answer is yes it is this easy. We will reveal why when we review the file **app.html**.
+
+For now, that is the entire functionality of the application class. Remember we are just reviewing modified files...so let's look at the next one.
+
+- **/src/app.html** is the UI file for the client application. The original Aurelia generated UI file looked like this:
+
+      <template>
+        <h1>${message}</h1>
+      </template>
+
+Not very exciting but effective for its intended purpose. It was my bright idea that the application should do MORE. So now the file looks like this.
+
+New and Improved:
+
+        <template>
+          <h1>${message}</h1>
+
+          <div>
+            <p>This app is intended to be used in conjunction with the server provided in 
+               <a href="https://github.com/jet3723/au-client-server-skeleton.git">au-client-server-skeleton.</a>
+               The button down below activates a test web service API to the server and
+               displays the server response.
+            </p>
+         </div>
+         <div>
+           <button type="button" click.trigger="doapi()">API Activate</button>
+           <button type="button" click.trigger="doclear()">Clear Result</button>
+           <div id="result">${apiresp}</div>
+        </div>
+      </template>
 
