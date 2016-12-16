@@ -107,6 +107,13 @@ After these commands are complete you should see the following directory structu
             ├── README.md
             └── index.html
 
+#### What Are These Files?
+I'm glad you asked. Here is a quick summary of the files contained in the **/server** and **/client** directories.
+
+##### /server Files
+This being a very basic NodeJs server, all of the files were created by me.
+- **package.json** is the (NPM)[https://www.npmjs.com] Node Package Manager configuration file. This file contains attributes describing the project and a list of Node packages on which this project is dependent. We will talk about these package dependencies later.
+- **server.js** is the Javascript implementation of the server. The server consists of an HTTP Server and a URL routing framework.
 
 
 
