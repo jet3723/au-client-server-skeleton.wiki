@@ -104,8 +104,8 @@ After these commands are complete you should see the following directory structu
         │       └── index.js
         ├── server.js
         └── views
-        ├── README.md
-        └── index.html
+            ├── README.md
+            └── index.html
 
 
 
