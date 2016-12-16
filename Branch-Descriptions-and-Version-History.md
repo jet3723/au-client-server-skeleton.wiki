@@ -6,7 +6,7 @@ I have elected to make modifications within branches and keep them their in orde
     <th>Latest Version</th>
   </tr>
   <tr>
-    <td>[Master](#master)</td>
+    <td><a href="#master">Master</a></td>
     <td>1.0.0</td>
   </tr>
 </table>
