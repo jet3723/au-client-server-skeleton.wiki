@@ -34,7 +34,7 @@ The **au-client-skeleton** repository consists of the server source maintained i
 So now the project structure would created using two **git** commands. We will use the client repository developed for this project for this example:
 - **git clone https://github.com/jet3723/au-client-server-skeleton.git** to create the Server.
 - **cd au-client-server-skeleton**
-- **git clone https://github.com/jet3723/au-client-skeleton.git client ** to create the Client.
+- **git clone https://github.com/jet3723/au-client-skeleton.git client** to create the Client.
 
 After these commands are complete you should see the following directory structure:
 
