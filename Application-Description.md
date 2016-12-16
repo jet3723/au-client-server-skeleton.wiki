@@ -219,4 +219,43 @@ New and Improved:
 
 The similarity between the two is that we are still saying Hello using Aurelia message binding on the application class's **message** attribute. This binding behavior is pure magic and is also used when displaying the results from the web service API, using the application class's attribute **apiresp**. Then there are the two buttons, one for activating the API and the other for clearing the results. Note that the buttons are configured to call the application class functions to perform the operations. 
 
-So that is a detailed description of the server and client code. 
+So that is a detailed description of the server and client code. Hopefully this answers the questions of **How do I structure my project?** and **What are these files?**. But this does leave a final question, **How do I run this  application?**. Let's talk about that next.
+
+### How Do I Run the Application?
+Well, not so fast. The current situation is that we have pulled the server and client code from the repositories and reviewed the contents. But remember, these are Javascript applications that are dependent upon the generosity of others in the form of Open Source dependent packages. Let's install those packages now.
+
+#### Installing Node Package Dependencies on the Client
+The client application has a file called **package.json**. This file describes the packages required by the application. The Node Package Manager (**NPM**) is used to install these packages and it uses the configuration file **package.json**. Install the client's dependent packages by executing the following commands:
+- **cd client**
+- **npm install**
+
+There will be lots of logging going by on the terminal. This stuff mostly just works, but if you happen to see ERR then you probably want to pay attention to those messages. Now, look at the contents of the **/client** directory. You should now see the directory **/client/node_modules**. If you look in this directory you will see quite a few sub-directories that contain the dependent packages required by the client application.
+
+
+#### Installing Node Package Dependencies on the Server
+The description for the server is the same as the client. To install the package dependencies execute the following commands:
+- **cd server
+- **npm install
+
+#### Building the Client Application
+The server is a Node JS application that runs on the server. So it makes sense that there is some command used to start the server. But the client is a Javascript application that runs in the browser. And we know that through some magic when the browser loads the default web page (**server/views/index.html**) that some how the client gets loaded into the browser.
+
+There are a few more details that you need to know. If you look at the files under the directory **/client/node_modules** you will find **THOUSANDS** of files. Think of how long it would take to transfer THOUSANDS of files to the browser in order to execute the application. Ok, stop thinking like that because that isn't what happens. Aurelia and other client frameworks use some sort of file packing that reduces the number of fetches a browser has to make to the server. This is called "bundling". Aurelia creates two bundles that contain the bulk of all the files needed by the browser for the application. So how do these bundles get created?
+
+The Aurelia CLI can be used to make this happen. This is called "Building" the client application. This is required and is done by executing the following commands:
+- **cd client**
+- **au build**
+
+Now you should see two Javascript bundles in the directory **/client/scripts**. The bundles are called **app-bundle.js** and **vendor-bundle.js**. The file **app-bundle.js** not so surprising contains the application code that resides in the directory **/client/src/**. Now the code has been compiled into ES6 Javascript. The other file is called **vendor-bundle.js** and this includes all of the code contained in the package dependencies listed in **/client/package.json**. When you run the command **au build** you will see these files get updated with the latest changes in the client. The bundles will be updated with new time stamps.
+
+Now, how do these bundles get loaded by the browser? Take a look at the default web page (**/server/views/index.html**). There is a line in the file that specifically calls out the vendor bundle:
+
+        <script src="scripts/vendor-bundle.js" data-main="aurelia-bootstrapper"></script>
+
+This line indicates that the vendor bundle needs to be loaded for the client application. There is some other magic that I do not currently understand fully that loads the application bundle. 
+
+With all of that being said, the way to make sure the server is serving the latest client code is to make sure that after making changes to the client code, the code must be built and the server restarted. In another tutorial [Adding Gulp](https://github.com/jet3723/au-client-server-skeleton/wiki/Adding-Gulp) we will make changes to the server so that changes to the client code get compiled and reloaded by the browser automatically!! But I feel it is important to understand the BASICS first. So, let's go run the server.
+
+
+#### Running the Server
+
