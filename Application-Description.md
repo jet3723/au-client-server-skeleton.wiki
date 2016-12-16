@@ -24,6 +24,17 @@ Is that so hard really? What could go wrong?
 ## Fundamental Questions
 I knew I wanted to use Aurelia and NodeJS so I started digging into tutorials for these components. And I successfully created a client without the web service API, and I created a basic web server using NodeJS. But it was difficult to understand how to structure the project containing these relatively stand-alone components, the client and the server.
 
+### How to Structure the Project
+I found a good example called [aurelia-starter-node](https://github.com/Vheissu/aurelia-starter-node), however, this shows the client and server all being bundled together in the same repository. I wanted to have flexibility. I wanted to be able to maintain my server and my client independently, yet be able to manage a client server project. The **aurelia-starter-node** project gave me some ideas. How about if I created a server repository and allowed the client repository to be dropped in? 
+
+To me servers are relatively easy to copy and modify for specific purposes. Generally the server is providing web service APIs and serving documents/data according to the needs to of the application. The APIs, documents, and data will change application to application but the base server functionality (security, logging, etc.) are pretty similar between applications. The clients however are a totally different beast. All the application specific UI and behavior make a copy and modify approach to clients very difficult.
+
+The **au-client-skeleton** repository consists of the server source. And in order to get a client into the mix you have to either drop one in the **/client** directory OR use the handy-dandy **create-aurelia-client.sh** script to generate a base Aurelia client using the Aurelia CLI. 
+
+So now that the structure of the project is decided upon it is time to create a client.
+
+#### Create A Client Using The Script
+
 
 
 
