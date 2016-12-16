@@ -1,0 +1,1 @@
+This tutorial describes what the Aurelia Client Server Skeleton application does along with a description of the various components that make up the application. 
