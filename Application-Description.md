@@ -38,72 +38,72 @@ So now the project structure would created using two **git** commands. We will u
 
 After these commands are complete you should see the following directory structure:
 
-    ├── README.md<br>
-    ├── client<br>
-    │   ├── README.md<br>
-    │   ├── aurelia_project<br>
+    ├── README.md
+    ├── client
+    │   ├── README.md
+    │   ├── aurelia_project
     │   │   ├── aurelia.json
     │   │   ├── environments
-│   │   │   ├── dev.js
-│   │   │   ├── prod.js
-│   │   │   └── stage.js
-│   │   ├── generators
-│   │   │   ├── attribute.js
-│   │   │   ├── attribute.json
-│   │   │   ├── binding-behavior.js
-│   │   │   ├── binding-behavior.json
-│   │   │   ├── element.js
-│   │   │   ├── element.json
-│   │   │   ├── generator.js
-│   │   │   ├── generator.json
-│   │   │   ├── task.js
-│   │   │   ├── task.json
-│   │   │   ├── value-converter.js
-│   │   │   └── value-converter.json
-│   │   └── tasks
-│   │       ├── build.js
-│   │       ├── build.json
-│   │       ├── process-css.js
-│   │       ├── process-markup.js
-│   │       ├── run.js
-│   │       ├── run.json
-│   │       ├── test.js
-│   │       ├── test.json
-│   │       └── transpile.js
-│   ├── favicon.ico
-│   ├── jsconfig.json
-│   ├── karma.conf.js
-│   ├── package.json
-│   ├── scripts
-│   │   ├── app-bundle.js
-│   │   ├── app-bundle.js.map
-│   │   ├── require.js
-│   │   ├── text.js
-│   │   └── vendor-bundle.js
-│   ├── src
-│   │   ├── app.html
-│   │   ├── app.js
-│   │   ├── environment.js
-│   │   ├── main.js
-│   │   └── resources
-│   │       └── index.js
-│   └── test
-│       ├── aurelia-karma.js
-│       └── unit
-│           ├── app.spec.js
-│           └── setup.js
-├── create-aurelia-client.sh
-└── server
-    ├── package.json
-    ├── routes
-    │   ├── README.md
-    │   ├── index.js
-    │   └── routes
-    │       ├── README.md
-    │       ├── api.js
-    │       └── index.js
-    ├── server.js
-    └── views
+    │   │   │   ├── dev.js
+    │   │   │   ├── prod.js
+    │   │   │   └── stage.js
+    │   │   ├── generators
+    │   │   │   ├── attribute.js
+    │   │   │   ├── attribute.json
+    │   │   │   ├── binding-behavior.js
+    │   │   │   ├── binding-behavior.json
+    │   │   │   ├── element.js
+    │   │   │   ├── element.json
+    │   │   │   ├── generator.js
+    │   │   │   ├── generator.json
+    │   │   │   ├── task.js
+    │   │   │   ├── task.json
+    │   │   │   ├── value-converter.js
+    │   │   │   └── value-converter.json
+    │   │   └── tasks
+    │   │       ├── build.js
+    │   │       ├── build.json
+    │   │       ├── process-css.js
+    │   │       ├── process-markup.js
+    │   │       ├── run.js
+    │   │       ├── run.json
+    │   │       ├── test.js
+    │   │       ├── test.json
+    │   │       └── transpile.js
+    │   ├── favicon.ico
+    │   ├── jsconfig.json
+    │   ├── karma.conf.js
+    │   ├── package.json
+    │   ├── scripts
+    │   │   ├── app-bundle.js
+    │   │   ├── app-bundle.js.map
+    │   │   ├── require.js
+    │   │   ├── text.js
+    │   │   └── vendor-bundle.js
+    │   ├── src
+    │   │   ├── app.html
+    │   │   ├── app.js
+    │   │   ├── environment.js
+    │   │   ├── main.js
+    │   │   └── resources
+    │   │       └── index.js
+    │   └── test
+    │       ├── aurelia-karma.js
+    │       └── unit
+    │           ├── app.spec.js
+    │           └── setup.js
+    ├── create-aurelia-client.sh
+    └── server
+        ├── package.json
+        ├── routes
+        │   ├── README.md
+        │   ├── index.js
+        │   └── routes
+        │       ├── README.md
+        │       ├── api.js
+        │       └── index.js
+        ├── server.js
+        └── views
         ├── README.md
         └── index.html
 
