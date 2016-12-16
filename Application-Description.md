@@ -262,4 +262,4 @@ Running Node JS applications turns out to be be quite anti-climatic after having
 - **cd server**
 - **node server.js**
 
-Bam! You should see a message that indicates the server is running on port 9000. You know what to do now, right? Point your web browser at this URL:  ** http://localhost:9000 **
+Bam! You should see a message that indicates the server is running on port 9000. You know what to do now, right? Point your web browser at this URL:  *http://localhost:9000*
