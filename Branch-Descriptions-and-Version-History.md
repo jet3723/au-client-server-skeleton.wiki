@@ -1,7 +1,6 @@
 I have elected to make modifications within branches and keep them their in order to provide tutorial value to the project. This page describes the branches, their reason for existence, and any version history associated with each branch.
 
 <table>
-  
   <tr>
     <th>Branch Name</th>
     <th>Latest Version</th>
@@ -11,6 +10,8 @@ I have elected to make modifications within branches and keep them their in orde
     <td>1.0.0</td>
   </tr>
 </table>
+
+***
 
 ## Master Branch <a name="master"></a>
 The master branch contains the initial check-in of the 
