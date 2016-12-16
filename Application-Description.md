@@ -16,8 +16,10 @@ Like all Aurelia newbies I started with the **Hello World** skeleton application
   * Had an "Activate" button that would cause the client to invoke a web service call to a backend server. The server would respond with a JSON document.
   * Read the JSON response from the server and display it on the client.
   * Allow the user to clear the response from the client display.
-- Create a backend server that would handle the client web service API request.
-  * Implement the server using NodeJS.
+- Create a backend server that would:
+  * Be implement the server using NodeJS.
+  * Serve up an Aurelia client application.
+  * Service web service APIs.
 
 Is that so hard really? What could go wrong?
 
@@ -31,10 +33,11 @@ To me servers are relatively easy to copy and modify for specific purposes. Gene
 
 The **au-client-skeleton** repository consists of the server source maintained in the directory **/server**. The sibling directory **/client** is used to contain the client source. Being that, long term, we want the client to be maintained separately from the server, the **/client** directory is most likely a clone of a client repository.
 
-So now the project structure would created using two **git** commands. We will use the client repository developed for this project for this example:
+So now the project structure would created using (A Recipe for the Client Server Skeleton Application)[https://github.com/jet3723/au-client-server-skeleton] described in the repository's README.md file. However the basic commands include:
 - **git clone https://github.com/jet3723/au-client-server-skeleton.git** to create the Server.
 - **cd au-client-server-skeleton**
 - **git clone https://github.com/jet3723/au-client-skeleton.git client** to create the Client.
+- **cp client/index.html server/views/index.html** to copy the applications default web file to the server.
 
 After these commands are complete you should see the following directory structure:
 
@@ -114,6 +117,15 @@ I'm glad you asked. Here is a quick summary of the files contained in the **/ser
 This being a very basic NodeJs server, all of the files were created by me.
 - **package.json** is the (NPM)[https://www.npmjs.com] Node Package Manager configuration file. This file contains attributes describing the project and a list of Node packages on which this project is dependent. We will talk about these package dependencies later.
 - **server.js** is the Javascript implementation of the server. The server consists of an HTTP Server and a URL routing framework.
+- **/views/index.html** is the client's default web page. This file is manually copied from the client to the server.
+- **/routes/index.js** defines the routes serviced by the server. This file configures for the default web route **/** and the web service API route **/api**. 
+- **/routes/routes/index.js** is the backend program that services the default route. This simply renders the default index.html page back to the web browser.
+- **/routes/routes/api.js** is the backend program that services the web service API route. Currently there is an example API called **/api/testme** that is installed. This simply sends a JSON document back to the web browser.
+
+And there you have it. This small set of files accomplishes the objectives of implementing a server is Node JS, serving up and Aurelia Client, and servicing web service calls. Of course, having these files without the knowledge of how to use them leaves lots of open questions. Questions like **What Do I Do Now?**, etc. First let's discuss the Client files and then we will get to this question.
+
+#### /client Files
+Wow, the client has a lot of files. Fortunately for you all of them in this exercise have been auto-generated. Then where appropriate the files have been modified to meet the goals of our application. So, let's begin with the file descriptions.
 
 
 
