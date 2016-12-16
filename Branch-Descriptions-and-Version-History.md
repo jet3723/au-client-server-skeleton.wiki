@@ -3,10 +3,8 @@ I have elected to make modifications within branches and keep them their in orde
 <table>
   
   <tr>
-    <th>
-      <td>Branch Name</td>
-      <td>Latest Version</td>
-    <th>
+    <th>Branch Name</th>
+    <th>Latest Version</th>
   </tr>
   <tr>
     <td>Master</td>
