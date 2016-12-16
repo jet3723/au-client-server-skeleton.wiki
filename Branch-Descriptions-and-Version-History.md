@@ -18,7 +18,7 @@ I have elected to make modifications within branches and keep them their in orde
 ***
 
 ## Master Branch <a name="master"></a>
-The master branch contains the initial check-in of the Aurelia Client Server Skeleton application.
+The master branch contains the initial check-in of the Aurelia Client Server Skeleton application. See the tutorial **Application Description**.
 
 ## WithGulp Branch <a name="withgulp"></a>
-This branch adds Gulp functionality to the server.
+This branch adds Gulp functionality to the server. See the tutorial **Adding Gulp to the Application**.
