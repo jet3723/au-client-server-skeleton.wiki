@@ -125,8 +125,22 @@ This being a very basic NodeJs server, all of the files were created by me.
 And there you have it. This small set of files accomplishes the objectives of implementing a server is Node JS, serving up and Aurelia Client, and servicing web service calls. Of course, having these files without the knowledge of how to use them leaves lots of open questions. Questions like **What Do I Do Now?**, etc. First let's discuss the Client files and then we will get to this question.
 
 #### /client Files
-Wow, the client has a lot of files. Fortunately for you all of them in this exercise have been auto-generated. Then where appropriate the files have been modified to meet the goals of our application. So, let's begin with the file descriptions.
+Wow, the client has a lot of files. Fortunately for you all of them in this exercise have been auto-generated. Then where appropriate the files have been modified to meet the goals of our application. So, let's begin with the file descriptions. I will describe files and directories in broad terms and then describe files that were modified.
 
+- **package.json** is the (NPM)[https://www.npmjs.com] Node Package Manager configuration file. This file contains attributes describing the project and a list of Node packages on which this project is dependent. We will talk about these package dependencies later.
+- **favicon.ico** is an auto-generated favorite icon so the browser doesn't complain about not finding one.
+- **jsconfig.json** is used to configure the Javascript compiler. 
+- **karma.conf.js** is the test runner configuration file.
+- **/aurelia_project/** is the Aurelia project directory. The only file under this that you may need to modify is **aurelia.json**.
+- **/scripts** is the output directory where the client and vendor application bundles are placed after the project builds.
+- **/src** is the place you put your code.
+- **/text** is the place to put your unit test code.
+
+So what files have been modified?
+- **package.json** has been modified to include the package dependencies for the Aurelia HTTP Fetch client and the Fetch polly fill. In order for the client to implement web service calls the Aurelia fetch client is installed and this doesn't have an implementation so it relies on the **whatwg-fetch** package to implement the client.
+  * aurelia-fetch-client
+  * whatwg-fetch
+- **/src/app.js is the client applications javascript implementation.The original Aurelia generated file looked like this:
 
 
 
