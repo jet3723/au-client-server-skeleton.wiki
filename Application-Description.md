@@ -192,11 +192,11 @@ For now, that is the entire functionality of the application class. Remember we 
 
 - **/src/app.html** is the UI file for the client application. The original Aurelia generated UI file looked like this:
 
-      <template>
-        <h1>${message}</h1>
-      </template>
+        <template>
+          <h1>${message}</h1>
+        </template>
 
-Not very exciting but effective for its intended purpose. It was my bright idea that the application should do MORE. So now the file looks like this.
+Again, not very exciting but effective for its intended purpose. Here are my changes to implement the new requirements.
 
 New and Improved:
 
@@ -217,3 +217,6 @@ New and Improved:
         </div>
       </template>
 
+The similarity between the two is that we are still saying Hello using Aurelia message binding on the application class's **message** attribute. This binding behavior is pure magic and is also used when displaying the results from the web service API, using the application class's attribute **apiresp**. Then there are the two buttons, one for activating the API and the other for clearing the results. Note that the buttons are configured to call the application class functions to perform the operations. 
+
+So that is a detailed description of the server and client code. 
