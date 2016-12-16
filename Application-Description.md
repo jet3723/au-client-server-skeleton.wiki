@@ -1,5 +1,7 @@
 ## Overview
-This tutorial describes what the Aurelia Client Server Skeleton application does along with a description of the various components that make up the application. I had a few reasons for creating this application including:
+This tutorial describes what the Aurelia Client Server Skeleton application does along with a description of the various components that make up the application. This tutorial is for beginners. This tutorial demonstrates the basics for creating a web client/server application from the ground up. I'm sure there are full source packages that do this, but I have not investigated these. I'm sure there are scores of ways to do this and this is just one approach. If you have been working on web front-ends or backends or even full stacks, you already know much more than what is contained in this tutorial. But if you are a beginner, read on.
+
+I had a few reasons for creating this application including:
 
 - Exploring the [Aurelia](http://aurelia.io) UI framework.
 - Learning about how Aurelia Client applications integrated with backend servers.
@@ -15,4 +17,16 @@ Like all Aurelia newbies I started with the **Hello World** skeleton application
 - Create a backend server that would handle the client web service API request.
   * Implement the server using NodeJS.
 
-There -- is that so hard really? What could go wrong?
+Is that so hard really? What could go wrong?
+
+## Fundamental Questions
+I knew I wanted to use Aurelia and NodeJS so I started digging into tutorials for these components. And I successfully created a client without the web service API, and I created a basic web server using NodeJS.
+
+
+
+
+
+
+
+
+
