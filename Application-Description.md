@@ -13,7 +13,7 @@ Like all Aurelia newbies I started with the **Hello World** skeleton application
 
 - Create a basic Aurelia client that would:
   * Say "Hello" --- this is a mandatory requirement of all basic programs.
-  * Had an "Activate" button that would cause the client to invoke a web service call to a backend server. The server would respond with a JSON document.
+  * Have an "Activate" button that would cause the client to invoke a web service call to a backend server. The server would respond with a JSON document.
   * Read the JSON response from the server and display it on the client.
   * Allow the user to clear the response from the client display.
 - Create a backend server that would:
@@ -27,13 +27,13 @@ Is that so hard really? What could go wrong?
 I knew I wanted to use Aurelia and NodeJS so I started digging into tutorials for these components. And I successfully created a client without the web service API, and I created a basic web server using NodeJS. But it was difficult to understand how to structure the project containing these relatively stand-alone components, the client and the server.
 
 ### How to Structure the Project
-I found a good example called [aurelia-starter-node](https://github.com/Vheissu/aurelia-starter-node), however, this shows the client and server all being bundled together in the same repository. I wanted to have flexibility. I wanted to be able to maintain my server and my client independently, yet be able to manage a client server project. The **aurelia-starter-node** project gave me some ideas. How about if I created a server repository and allowed the client repository to be dropped in? 
+I found a good example called [aurelia-starter-node](https://github.com/Vheissu/aurelia-starter-node), however, this shows the client and server all being bundled together in the same repository. I wanted to have flexibility. I wanted to be able to maintain my server and my client independently, yet be able to manage a client server project. The **aurelia-starter-node** project gave me some ideas. What if I created a server repository and allowed the client repository to be dropped in? 
 
-To me servers are relatively easy to copy and modify for specific purposes. Generally the server is providing web service APIs and serving documents/data according to the needs to of the application. The APIs, documents, and data will change application to application but the base server functionality (security, logging, etc.) are pretty similar between applications. The clients however are a totally different beast. All the application specific UI and behavior make a copy and modify approach to clients very difficult.
+To me servers are relatively easy to copy and modify for specific purposes. Generally the server is providing web service APIs and serving documents/data according to the needs of the application. The APIs, documents, and data will change application to application but the base server functionality (security, logging, etc.) stays pretty similar between applications. The clients however are a totally different beast. All the application specific UI and behavior make a copy and modify approach to clients very difficult.
 
-The **au-client-skeleton** repository consists of the server source maintained in the directory **/server**. The sibling directory **/client** is used to contain the client source. Being that, long term, we want the client to be maintained separately from the server, the **/client** directory is most likely a clone of a client repository.
+This is why **au-client-skeleton** repository consists of the server source maintained in the directory **/server**. The sibling directory **/client** is used to contain the client source. Being that, long term, we want the client to be maintained separately from the server, the **/client** directory is most likely a clone of a client repository.
 
-So now the project structure would created using (A Recipe for the Client Server Skeleton Application)[https://github.com/jet3723/au-client-server-skeleton] described in the repository's README.md file. However the basic commands include:
+Using (A Recipe for the Client Server Skeleton Application)[https://github.com/jet3723/au-client-server-skeleton] described in the repository's README.md file, the project directory structure is created. The project directory structure is composed from two Github repositories. Just to review, the basic commands in this recipe clone a couple of GitHub repositories and copy a file like this:
 - **git clone https://github.com/jet3723/au-client-server-skeleton.git** to create the Server.
 - **cd au-client-server-skeleton**
 - **git clone https://github.com/jet3723/au-client-skeleton.git client** to create the Client.
@@ -122,10 +122,10 @@ This being a very basic NodeJs server, all of the files were created by me.
 - **/routes/routes/index.js** is the backend program that services the default route. This simply renders the default index.html page back to the web browser.
 - **/routes/routes/api.js** is the backend program that services the web service API route. Currently there is an example API called **/api/testme** that is installed. This simply sends a JSON document back to the web browser.
 
-And there you have it. This small set of files accomplishes the objectives of implementing a server is Node JS, serving up and Aurelia Client, and servicing web service calls. Of course, having these files without the knowledge of how to use them leaves lots of open questions. Questions like **What Do I Do Now?**, etc. First let's discuss the Client files and then we will get to this question.
+And there you have it. This small set of files accomplishes the objectives of implementing a server in Node JS, serving up an Aurelia Client, and servicing web service API calls. Of course, having these files without the knowledge of how to use them leaves lots of open questions. Questions like **What Do I Do Now?**, etc. First let's discuss the Client files and then we will get to this question.
 
 #### /client Files
-Wow, the client has a lot of files. Fortunately for you all of them in this exercise have been auto-generated. Then where appropriate the files have been modified to meet the goals of our application. So, let's begin with the file descriptions. I will describe files and directories in broad terms and then describe files that were modified.
+Wow, the client has a lot of files. Fortunately for you all of them in this exercise have been auto-generated. Then where appropriate the files have been modified to meet the goals of our application. Let's begin with the file descriptions. I will describe files and directories in broad terms and then describe files that were modified.
 
 - **package.json** is the (NPM)[https://www.npmjs.com] Node Package Manager configuration file. This file contains attributes describing the project and a list of Node packages on which this project is dependent. We will talk about these package dependencies later.
 - **favicon.ico** is an auto-generated favorite icon so the browser doesn't complain about not finding one.
@@ -136,6 +136,7 @@ Wow, the client has a lot of files. Fortunately for you all of them in this exer
 - **/src** is the place you put your code.
 - **/text** is the place to put your unit test code.
 
+#### Modified Client Files
 So what files have been modified?
 - **package.json** has been modified to include the package dependencies for the Aurelia HTTP Fetch client and the Fetch polly fill. In order for the client to implement web service calls the Aurelia fetch client is installed and this doesn't have an implementation so it relies on the **whatwg-fetch** package to implement the client.
   * aurelia-fetch-client
@@ -186,7 +187,7 @@ Next, we needed the traditional "Hello World" message so we create that string a
 
 The next item on our agenda was to be able to make a web service call to the backend based upon the user telling us to do so. In order to do that we have created a function on the class called **doapi()**. This function will be called by the client UI when the user activates the button on the UI. This function will then create the web service Http call to the server and execute it. Once the response has been sent back by the backend the response will be turned into a JSON string and saved in the apiresp attribute of the class. You might think, this is nice, but HOW does it show up on the UI? We will answer that question when we review the **app.html** file.
 
-Lastly, we wanted the user to be able clear the response returned by the backend and not show it on the UI any longer. This is accomplished with the application class function **doclear()**. Look at how simple this is...just set the **apiresp** to an empty string? Can it really be this easy!? The answer is yes it is this easy. We will reveal why when we review the file **app.html**.
+Lastly, we wanted the user to be able clear the response returned by the backend and not show it on the UI any longer. This is accomplished with the application class function **doclear()**. Look at how simple this is...just set the **apiresp** to an empty string? Can it really be this easy!? The answer is yes it is this easy. I will reveal why when I review the file **app.html**.
 
 For now, that is the entire functionality of the application class. Remember we are just reviewing modified files...so let's look at the next one.
 
@@ -238,7 +239,7 @@ The description for the server is the same as the client. To install the package
 - **npm install
 
 #### Building the Client Application
-The server is a Node JS application that runs on the server. So it makes sense that there is some command used to start the server. But the client is a Javascript application that runs in the browser. And we know that through some magic when the browser loads the default web page (**server/views/index.html**) that some how the client gets loaded into the browser.
+The server is a Node JS application that runs on the server. So it makes sense that there is some command used to start the server. But the client is a Javascript application that runs in the browser. And we know that through some magic when the browser loads the default web page (**server/views/index.html**) that some how the client application gets loaded into the browser.
 
 There are a few more details that you need to know. If you look at the files under the directory **/client/node_modules** you will find **THOUSANDS** of files. Think of how long it would take to transfer THOUSANDS of files to the browser in order to execute the application. Ok, stop thinking like that because that isn't what happens. Aurelia and other client frameworks use some sort of file packing that reduces the number of fetches a browser has to make to the server. This is called "bundling". Aurelia creates two bundles that contain the bulk of all the files needed by the browser for the application. So how do these bundles get created?
 
@@ -252,9 +253,9 @@ Now, how do these bundles get loaded by the browser? Take a look at the default 
 
         <script src="scripts/vendor-bundle.js" data-main="aurelia-bootstrapper"></script>
 
-This line indicates that the vendor bundle needs to be loaded for the client application. There is some other magic that I do not currently understand fully that loads the application bundle. 
+This line indicates that the vendor bundle needs to be loaded for the client application. There is some other magic that I have not investigated but I know that when this magic is invoked the application bundle is also loaded. 
 
-With all of that being said, the way to make sure the server is serving the latest client code is to make sure that after making changes to the client code, the code must be built and the server restarted. In another tutorial [Adding Gulp](https://github.com/jet3723/au-client-server-skeleton/wiki/Adding-Gulp) we will make changes to the server so that changes to the client code get compiled and reloaded by the browser automatically!! But I feel it is important to understand the BASICS first. So, let's go run the server.
+With all of that being said, the only way to make sure the server is serving the latest client code is to build the client code after making any changes and then re-run the server. In another tutorial [Adding Gulp](https://github.com/jet3723/au-client-server-skeleton/wiki/Adding-Gulp) we will make changes to the server so that changes to the client code get compiled and reloaded by the browser automatically!! But I feel it is important to understand the BASICS first. So, let's go run the server.
 
 
 #### Running the Server
