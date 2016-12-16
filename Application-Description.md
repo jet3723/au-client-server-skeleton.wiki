@@ -29,11 +29,82 @@ I found a good example called [aurelia-starter-node](https://github.com/Vheissu/
 
 To me servers are relatively easy to copy and modify for specific purposes. Generally the server is providing web service APIs and serving documents/data according to the needs to of the application. The APIs, documents, and data will change application to application but the base server functionality (security, logging, etc.) are pretty similar between applications. The clients however are a totally different beast. All the application specific UI and behavior make a copy and modify approach to clients very difficult.
 
-The **au-client-skeleton** repository consists of the server source. And in order to get a client into the mix you have to either drop one in the **/client** directory OR use the handy-dandy **create-aurelia-client.sh** script to generate a base Aurelia client using the Aurelia CLI. 
+The **au-client-skeleton** repository consists of the server source maintained in the directory **/server**. The sibling directory **/client** is used to contain the client source. Being that, long term, we want the client to be maintained separately from the server, the **/client** directory is most likely a clone of a client repository.
 
-So now that the structure of the project is decided upon it is time to create a client.
+So now the project structure would created using two **git** commands. We will use the client repository developed for this project for this example:
+- **git clone https://github.com/jet3723/au-client-server-skeleton.git** to create the Server.
+- **cd au-client-server-skeleton**
+- **git clone https://github.com/jet3723/au-client-skeleton.git client ** to create the Client.
 
-#### Create A Client Using The Script
+After these commands are complete you should see the following directory structure:
+├── README.md
+├── client
+│   ├── README.md
+│   ├── aurelia_project
+│   │   ├── aurelia.json
+│   │   ├── environments
+│   │   │   ├── dev.js
+│   │   │   ├── prod.js
+│   │   │   └── stage.js
+│   │   ├── generators
+│   │   │   ├── attribute.js
+│   │   │   ├── attribute.json
+│   │   │   ├── binding-behavior.js
+│   │   │   ├── binding-behavior.json
+│   │   │   ├── element.js
+│   │   │   ├── element.json
+│   │   │   ├── generator.js
+│   │   │   ├── generator.json
+│   │   │   ├── task.js
+│   │   │   ├── task.json
+│   │   │   ├── value-converter.js
+│   │   │   └── value-converter.json
+│   │   └── tasks
+│   │       ├── build.js
+│   │       ├── build.json
+│   │       ├── process-css.js
+│   │       ├── process-markup.js
+│   │       ├── run.js
+│   │       ├── run.json
+│   │       ├── test.js
+│   │       ├── test.json
+│   │       └── transpile.js
+│   ├── favicon.ico
+│   ├── jsconfig.json
+│   ├── karma.conf.js
+│   ├── package.json
+│   ├── scripts
+│   │   ├── app-bundle.js
+│   │   ├── app-bundle.js.map
+│   │   ├── require.js
+│   │   ├── text.js
+│   │   └── vendor-bundle.js
+│   ├── src
+│   │   ├── app.html
+│   │   ├── app.js
+│   │   ├── environment.js
+│   │   ├── main.js
+│   │   └── resources
+│   │       └── index.js
+│   └── test
+│       ├── aurelia-karma.js
+│       └── unit
+│           ├── app.spec.js
+│           └── setup.js
+├── create-aurelia-client.sh
+└── server
+    ├── package.json
+    ├── routes
+    │   ├── README.md
+    │   ├── index.js
+    │   └── routes
+    │       ├── README.md
+    │       ├── api.js
+    │       └── index.js
+    ├── server.js
+    └── views
+        ├── README.md
+        └── index.html
 
 
 
