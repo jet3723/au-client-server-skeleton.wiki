@@ -1,1 +1,16 @@
-# Branch Descriptions and Version History
+I have elected to make modifications within branches and keep them their in order to provide tutorial value to the project. This page describes the branches, their reason for existence, and any version history associated with each branch.
+
+<table>
+  
+  <th>
+    <td>Branch Name</td>
+    <td>Latest Version</td>
+  <th>
+  <tr>
+    <td>Master</td>
+    <td>1.0.0</td>
+  </tr>
+</table>
+
+## Master Branch <a name="master"></a>
+The master branch contains the initial check-in of the 
