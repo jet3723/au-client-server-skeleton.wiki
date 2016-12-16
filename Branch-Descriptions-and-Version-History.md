@@ -6,7 +6,11 @@ I have elected to make modifications within branches and keep them their in orde
     <th>Latest Version</th>
   </tr>
   <tr>
-    <td><a href="#master">Master</a></td>
+    <td><a href="#master">master</a></td>
+    <td>1.0.0</td>
+  </tr>
+  <tr>
+    <td><a href="#withgulp">with gulp</a></td>
     <td>1.0.0</td>
   </tr>
 </table>
@@ -14,4 +18,7 @@ I have elected to make modifications within branches and keep them their in orde
 ***
 
 ## Master Branch <a name="master"></a>
-The master branch contains the initial check-in of the 
+The master branch contains the initial check-in of the Aurelia Client Server Skeleton application.
+
+## WithGulp Branch <a name="withgulp"></a>
+This branch adds Gulp functionality to the server.
