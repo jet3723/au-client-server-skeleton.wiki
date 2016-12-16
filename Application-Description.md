@@ -140,9 +140,43 @@ So what files have been modified?
 - **package.json** has been modified to include the package dependencies for the Aurelia HTTP Fetch client and the Fetch polly fill. In order for the client to implement web service calls the Aurelia fetch client is installed and this doesn't have an implementation so it relies on the **whatwg-fetch** package to implement the client.
   * aurelia-fetch-client
   * whatwg-fetch
-- **/src/app.js is the client applications javascript implementation.The original Aurelia generated file looked like this:
+- **/src/app.js is the client applications javascript implementation. The original Aurelia generated file looked like this:
 
+    export class App {
+      constructor() {
+        this.message = 'Hello World!';
+      }
+    }
 
+Not very exciting but effective for its intended purpose. It was my bright idea that the application should do MORE. So now the file looks like this:
+
+    import {inject} from 'aurelia-framework';
+    import {HttpClient} from 'aurelia-fetch-client';
+    
+    @inject(HttpClient)
+    export class App {
+      constructor(http) {
+        this.http = http;
+        this.message = 'Hello World! - Welcome to the Aurelia Client Skeleton';
+        this.apiresp = '';
+      }
+
+      doapi() {
+        console.log('doing api baby');
+    
+        this.http.fetch('http://localhost:9000/api/testme')
+          .then(response => response.json())
+          .then(data => {
+            this.apiresp = JSON.stringify(data);
+          });
+      }
+     
+      doclear() {
+        this.apiresp = '';
+      }
+    }
+
+Oooh! Ahhh! What are we looking at here?
 
 
 
