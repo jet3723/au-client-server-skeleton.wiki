@@ -50,16 +50,16 @@ Next you see all the middleware being configured. Things like:
 - Adding the Cookie Parser to the router.
 - And finally adding the client path to the search path for static files (e.g. vendor-bundle.js, app-bundle.js).
 
-      app.set('views', path.join(__dirname, 'views'));
-      app.set('view engine', 'ejs');
-      app.engine('html', require('ejs').renderFile);
-      app.use(favicon('../client/favicon.ico'));
-      app.use(logger('dev'));
-      app.use(bodyParser.json());
-      app.use(bodyParser.urlencoded({ extended: false }));
-      app.use(allowCrossDomain);
-      app.use(cookieParser());
-      app.use(express.static(path.join(__dirname, '../client')));Now the server port is configured
+          app.set('views', path.join(__dirname, 'views'));
+          app.set('view engine', 'ejs');
+          app.engine('html', require('ejs').renderFile);
+          app.use(favicon('../client/favicon.ico'));
+          app.use(logger('dev'));
+          app.use(bodyParser.json());
+          app.use(bodyParser.urlencoded({ extended: false }));
+          app.use(allowCrossDomain);
+          app.use(cookieParser());
+          app.use(express.static(path.join(__dirname, '../client')));Now the server port is configured
 
 Now the server port is configured.
 
