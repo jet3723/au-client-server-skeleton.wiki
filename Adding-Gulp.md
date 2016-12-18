@@ -127,4 +127,6 @@ After this chunk of code you see the plan being executed. All fairly straight-fo
 ## Summary
 There you have it. Now when client files are changed the browser is reloaded with a freshly minted set of bundles and the developer simply edits files and tests the results. Gulp is incredibly powerful and I'm sure I've just scratched the surface with how it can be used. But hopefully this tutorial provides some useful insight into Gulp and why you may want to use it.
 
+One thing to note is that the browser's URI is now http://localhost:7000.
+
 * Side Note: There may be other more elegant ways of accomplishing these goals. I'm still learning. If you know of a better way to accomplish this behavior I would appreciate it if you contacted me and shared your wisdom. *
