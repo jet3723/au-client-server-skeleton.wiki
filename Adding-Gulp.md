@@ -25,6 +25,7 @@ I read enough to know that the node modules **browser-sync** and **nodemon** wer
 This was close to what I needed with the exception that the only files being monitored were those that were in the server. And while I want any changes within the server to cause the browser to reload, many of my files aren't in the server but in the client. This seemed like a simple change -- change one line and the server should be monitoring files in the server and client. Here is the one line change:
 
 Hafiz's code:
+
       gulp.task('browser-sync', ['nodemon'], function() {
 	  browserSync.init(null, {
               proxy: "http://localhost:5000",
@@ -35,6 +36,7 @@ Hafiz's code:
       }); 
 
 My code:
+
       gulp.task('browser-sync', ['nodemon'], function() {
           browserSync.init(null, {
               proxy: "http://localhost:9000",
