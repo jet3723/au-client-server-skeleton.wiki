@@ -73,7 +73,7 @@ Then I added a watch for my client files. I wanted to have the watcher call a fu
 
 Simple as adding one line code. Of course as I always stress, it has to be the RIGHT line of code. The watcher will generate a few kinds of events depending on how the files were changed. I was only interested in when the source files changed.
 
-Now on to the **bundle** task function. I want to rebuild the client when **bundletask** is called. As was mentioned in the [Application Description](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description) tutorial, building the client is as simply as running the command **au build**. So that is all I should need to do in --- well not quite. 
+Now on to the **bundle** task function. I want to rebuild the client when **bundletask** is called. As was mentioned in the [Application Description](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description) tutorial, building the client is as simply as running the command **au build**. So that is all I should need to do --- well not quite. 
 
 Here is the plan: 
 - Change directory into the client directory.
