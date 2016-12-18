@@ -123,6 +123,6 @@ The next thing you notice is that there is a specific file being skipped in the 
 After this chunk of code you see the plan being executed. All fairly straight-forward except for the catching of build errors. Here I had to capture the standard output from the build process and then look to see if any errors were reported. When they were reported I copied the error information to the console and made sure to colorize the  text to red.
 
 ## Summary
-There you have it. Now when client files are changed the browser is reloaded with a freshly minted set of bundles and the developer simply edits files and tests the results.
+There you have it. Now when client files are changed the browser is reloaded with a freshly minted set of bundles and the developer simply edits files and tests the results. Gulp is incredibly powerful and I'm sure I've just scratched the surface with how it can be used. But hopefully this tutorial provides some useful insight into Gulp and why you may want to use it.
 
 * Side Note: There may be other more elegant ways of accomplishing these goals. I'm still learning. If you know of a better way to accomplish this behavior I would appreciate it if you contacted me and shared your wisdom. *
