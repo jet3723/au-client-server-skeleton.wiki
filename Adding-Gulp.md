@@ -116,3 +116,13 @@ Here is the code:
          process.chdir(cwd);
        }
 
+Reading down through this code you might spot something in the very beginning that you didn't expect to see. In fact a few things you might not have expected to see. The first is the function parameter **v**. What is **v**? Well, according to the **gulp-watch** documentation when the callback is called there is a parameter of type **Vinyl** from the Node package Vinyl. This object gives details about the changed file. The attribute **v.relative** is the name of the file that changed. This all seems like a reasonable parameter to have for this function.
+
+The next thing you notice is that there is a specific file being skipped in the **bundletask** function. The file **environment.js** resides in the directory **/client/src** directory. This file gets read every time the client code is built. No one is changing the file and the build isn't changing the file. However, the access time of the file is changing and this is causing the file to appear changed to the **gulp-watch** package. This was not expected when first coding the **bundletask** function. But you learn and adapt. In this case I chose to simply ignore any changes being reported for this file.
+
+After this chunk of code you see the plan being executed. All fairly straight-forward except for the catching of build errors. Here I had to capture the standard output from the build process and then look to see if any errors were reported. When they were reported I copied the error information to the console and made sure to colorize the  text to red.
+
+## Summary
+There you have it. Now when client files are changed the browser is reloaded with a freshly minted set of bundles and the developer simply edits files and tests the results.
+
+* Side Note: There may be other more elegant ways of accomplishing these goals. I'm still learning. If you know of a better way to accomplish this behavior I would appreciate it if you contacted me and shared your wisdom. *
