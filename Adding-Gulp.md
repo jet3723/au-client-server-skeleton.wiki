@@ -43,7 +43,7 @@ My code:
               files: ["**/*.*", "../client/scripts/app-bundle.js", "../client/scripts/vendor-bundle.js"],
               browser: "safari",
               port: 7000,
-	  });
+          });
       });
 
  
