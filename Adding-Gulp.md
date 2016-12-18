@@ -1,7 +1,7 @@
 This tutorial describes how to improve the application development process using [Gulp](https://www.npmjs.com/package/gulp).
 
 ## What Is Gulp and Why Should I Use It
-Gulp a Node package used to automate and streamline the development process. Think of Gulp as the web developer's **make**, a tool commonly used in **C/C++** development. 
+Gulp is a Node package used to automate and streamline the development process. Think of Gulp as the web developer's **make**, a tool commonly used in **C/C++** development. 
 
 The application that has been built so far (**master** branch of the [au-client-server-skeleton](https://github.com/jet3723/au-client-server-skeleton/)) takes quite a few steps to get client changes displayed on the web browser. The steps generally look follow this pattern:
 - Make a change to a client source file
@@ -73,4 +73,46 @@ Simple as adding one line code. Of course as I always stress, it has to be the R
 
 Now on to the **bundle** task function. I want to rebuild the client when **bundletask** is called. As was mentioned in the [Application Description](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description) tutorial, building the client is as simply as running the command **au build**. So that is all I should need to do in --- well not quite. 
 
-Remember we are in the server directory. So I probably need to change to the client directory. Then I can run the build. Then for good measure switch back to the server directory. And if during the build there is an error, I want to capture the error output.
+Here is the plan: 
+- Change directory into the client directory.
+- Execute the build. 
+- Capture any build error and print it on the log.
+- Go back to the server directory.
+
+Here is the code:
+
+      function bundletask(v) {
+        console.log("Running 'Client Bundle' commands");
+        
+        // Ignore environment.js as it gets "changed" during a build.
+        // In reality the access time gets modified and that counts as a change
+        if ((typeof(v) != 'undefined'))
+        {
+          if (v.relative == "environment.js")
+          {
+            // skip this guy
+            return;
+           }
+         }
+         
+         // save the server directory
+         var cwd = process.cwd();
+         
+         // change to the client directory
+         process.chdir('../client');
+         
+         // execute the au build
+         const bundle = spawn('au', ['build','--env','dev']);
+         
+         // catch any errors reported on the output
+         // and print them to the server log
+         bundle.stdout.on('data', (data) => {
+           if (data.includes("Error") == true) {
+             console.error(colors.red(data.toString('utf8')), 1);
+           }
+         });
+         
+         // go back to the server directory
+         process.chdir(cwd);
+       }
+
