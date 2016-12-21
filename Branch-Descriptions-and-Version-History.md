@@ -11,17 +11,17 @@ The version history and releases track for both the **au-client-server-skeleton*
   <tr>
     <td><a href="#master">master</a></td>
     <td>1.0.0</td>
-    <td>Basic Node JS Server</td>
+    <td>Basic Aurelia Client and Basic Node JS Server</td>
   </tr>
   <tr>
     <td><a href="#master">master</a></td>
     <td>1.1.0</td>
-    <td>Node JS Server integrated with Gulp</td>
+    <td>Basic Aurelia Client and Node JS Server integrated with Gulp</td>
   </tr>
   <tr>
     <td><a href="#withgulp">with gulp</a></td>
     <td></td>
-    <td>The with gulp development branch.</td>
+    <td>The with gulp development branch for the client and server.</td>
   </tr>
 </table>
 
