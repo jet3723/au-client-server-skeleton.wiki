@@ -19,8 +19,8 @@ The version history and releases track for both the **au-client-server-skeleton*
     <td>Node JS Server integrated with Gulp</td>
   </tr>
   <tr>
-    <td></td>
     <td><a href="#withgulp">with gulp</a></td>
+    <td></td>
     <td>The with gulp development branch.</td>
   </tr>
 </table>
