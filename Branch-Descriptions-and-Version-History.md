@@ -1,17 +1,27 @@
 I have elected to make modifications within branches and keep them their in order to provide tutorial value to the project. This page describes the branches, their reason for existence, and any version history associated with each branch.
 
+The version history and releases track for both the **au-client-server-skeleton** and **au-client-skeleton** repositories.
+
 <table>
   <tr>
     <th>Branch Name</th>
     <th>Latest Version</th>
+    <th>Description</th>
   </tr>
   <tr>
     <td><a href="#master">master</a></td>
     <td>1.0.0</td>
+    <td>Basic Node JS Server</td>
   </tr>
   <tr>
+    <td><a href="#master">master</a></td>
+    <td>1.1.0</td>
+    <td>Node JS Server integrated with Gulp</td>
+  </tr>
+  <tr>
+    <td></td>
     <td><a href="#withgulp">with gulp</a></td>
-    <td>1.0.0</td>
+    <td>The with gulp development branch.</td>
   </tr>
 </table>
 
