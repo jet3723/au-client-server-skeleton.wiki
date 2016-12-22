@@ -8,9 +8,13 @@
 ### Planned Tutorials
 - UI Spiff Up  -- In Progress
   * Build a Tutorial Runner
+    - Web Service API Tutorial
+    - User Authentication
+      * User Manager
+      * User Roles
+    - Remote Server Configuration
+      * HTTP/HTTPS Selector 
 
-- Securing a Node JS web service.
-  * User Authentication
 - Error Handling in the web service handler of the skeleton application.
   * What happens if the server fails to respond.
 - Aurelia Testing, Components and End to End
