@@ -9,9 +9,7 @@
 - UI Spiff Up  -- In Progress
   * Build a Tutorial Runner
     - Web Service API Tutorial
-    - User Authentication
-      * User Manager
-      * User Roles
+    - [Web Application Authentication](https://github.com/jet3723/au-client-server-skeleton/wiki/Web-Application-Authentication-using-Google-Sign-In)
     - Remote Server Configuration
       * HTTP/HTTPS Selector 
 
