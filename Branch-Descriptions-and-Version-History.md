@@ -24,6 +24,7 @@ The version history and releases track for both the **au-client-server-skeleton*
   <tr>
     <td><a href="#withgulp">with gulp</a></td>
     <td></td>
+    <td><a href="https://github.com/jet3723/au-client-server-skeleton">au-client-server-skeleton</a> <a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
     <td>The with gulp development branch for the client and server.</td>
   </tr>
   <tr>
