@@ -21,6 +21,12 @@ The version history and releases track for both the **au-client-server-skeleton*
     <td><a href="https://github.com/jet3723/au-client-server-skeleton">au-client-server-skeleton</a> <a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
     <td>Basic Aurelia Client and Node JS Server integrated with Gulp</td>
   </tr>
+<tr>
+    <td><a href="#master">master</a></td>
+    <td>1.2.0</td>
+    <td><a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
+    <td>An Aurelia Client application that runs applications including the original Client Server Skeleton. Note that this is a client change only. The server is still the v1.1.0</td>
+  </tr>
   <tr>
     <td><a href="#withgulp">with gulp</a></td>
     <td></td>
@@ -38,7 +44,7 @@ The version history and releases track for both the **au-client-server-skeleton*
 ***
 
 ## Master Branch <a name="master"></a>
-The **master** branch contains the initial check-in of the Aurelia Client Server Skeleton application. See the tutorial [Application Description](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description).
+The **master** branch contains the releases of the Aurelia Client Server Skeleton application. See the tutorial [Application Description](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description).
 
 ## WithGulp Branch <a name="withgulp"></a>
 The **withgulp** branch adds Gulp functionality to the server. See the tutorial [Adding Gulp to the Application](https://github.com/jet3723/au-client-server-skeleton/wiki/Adding-Gulp).
