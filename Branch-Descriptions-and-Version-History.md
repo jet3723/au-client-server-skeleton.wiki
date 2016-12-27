@@ -23,6 +23,11 @@ The version history and releases track for both the **au-client-server-skeleton*
     <td></td>
     <td>The with gulp development branch for the client and server.</td>
   </tr>
+  <tr>
+    <td><a href="#application-runner">application-runner</a></td>
+    <td></td>
+    <td>The branch used for development of the Application Runner.</td>
+  </tr>
 </table>
 
 ***
@@ -32,3 +37,6 @@ The **master** branch contains the initial check-in of the Aurelia Client Server
 
 ## WithGulp Branch <a name="withgulp"></a>
 The **withgulp** branch adds Gulp functionality to the server. See the tutorial [Adding Gulp to the Application](https://github.com/jet3723/au-client-server-skeleton/wiki/Adding-Gulp).
+
+## Application-Runner Branch <a name="application-runner"></a>
+The **application-runner** branch refactors the application into an Application Runner. An Overview application is added that describes the application runner. The original Client Server Skeleton application is refactored to run as an application by the Application Runner. See the tutorial [Application Runner Tutorial](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Runner-Tutorial).
