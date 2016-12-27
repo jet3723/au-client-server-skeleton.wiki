@@ -120,9 +120,31 @@ So the final **src/app.js** file looks like the following:
 
 The Application Runner's model is now complete. Time to create the HTML for the Application Runner.
 
-Create the file **src/app.html**. Above I reviewed the attributes for the Application Runner page. In order to get the layout described I am using [Bootstrap](http://getbootstrap.com/getting-started/). **Bootstrap** provides some great layout and UI capabilities  and I have elected to use them in the Application Runner. You will notice in the file **index.html** that **Bootstrap** CSS,  **Font-Awesome** CSS and **JQuery** javascript are being included in the application.
+Create the file **src/app.html**. Above I reviewed the attributes for the Application Runner page. In order to get the layout described I am using [Bootstrap](http://getbootstrap.com/getting-started/). **Bootstrap** provides some great layout and UI capabilities  and I have elected to use them in the Application Runner. You will notice in the file **index.html** that **Bootstrap** CSS,  **Font-Awesome** CSS and **JQuery** javascript are being included in the application. Here is the custom CSS for the Application Runner.
 
-The file **src/app.html** should have the following content added to it:
+      html, body { 
+        height: 100%; 
+      }
+      
+      .arheader {
+        background-color: #005580;
+      }
+      
+      .arheader h1 {
+        color: white;
+        margin-left: 5px;
+      }
+      
+      .arbody {
+        margin-top:5px;
+        height: 100%;
+      }
+      
+      .arfh {
+         height: 95%;
+      }
+
+The file **src/app.html** should have the following content added to it. I have added some documentation to highlight the various sections of the HTML. I will describe some specifics down below:
 
       <template>
         <require from="./styles.css"></require>
@@ -153,6 +175,34 @@ The file **src/app.html** should have the following content added to it:
           </div>
         </div>
       </template>
+
+
+A word about the CSS being used. Most of it is **Bootstrap** for creating a nice layout. However there are some CSS classes that begin with the letters **ar**. This specifies some custom Application Runner CSS contained in the file **src/styles.css**. The CSS class that allows the column height to stretch full height called **arfh**. There is some additional custom CSS for the page header that gives it a bit of color and creates nice white text in the label. The **arbody** class offsets the body from the header by 5 pixels. 
+
+Beyond there are two other sets of code of significance. The first is how the navigation column is built. Look at this code:
+              
+      <div class="col-md-3 well arfh">
+        <!-- Navigation column is a Bootstrap nav component that takes its content based upon the router -->
+        <ul class="nav nav-stacked">
+          <li repeat.for="row of router.navigation" class="${row.isActive ? 'active' : ''}">
+            <a href.bind="row.href">${row.title}</a>
+          </li>
+        </ul>
+      </div>
+
+Let's start in the inner part first. There is an HTML list item being created within an unordered list. The CSS class of the unordered list indicates the item will be some sort of navigation item and it will be stacked. Turns out this means vertical stacking. So I should end up with list items vertically stacked and all of this will be in a column. 
+
+Now the list items are being created by iterating through a router.navigation object. Remember that the model saved a reference to the Router and this is the very same object being used in this iteration. The iteration is an Aurelia construct called **repeat.for** and in this case it is on navigation items contained within the **router**. The iteration references these navigation items as **row**. So the CSS for the list item will make the list item active if the row is active. Lastly the application that will run is referenced by the navigation item's href object. The name of the navigation item in the navigation column is the title of the navigation item.
+
+So, this code runs and a navigation bar is created in the navigation column. The items are vertically stacked. When a user selects one of the items the application referenced by the **href** will run. But where does the application page show up?
+
+Look at the following code:
+            <div class="col-md-9 well arfh">
+              <!-- Content column displays the active page based upon the router selection -->
+              <router-view></router-view>
+            </div>
+
+This code defines a column into which is placed a router view. What is a router view? A router view is the HTML and CSS generated when a page within the router is activated. So in this case the router view will be either the **overview** or **clientserver** application HTML and CSS. And it will be displayed in a column to the right of the navigation column.
 
 
 
