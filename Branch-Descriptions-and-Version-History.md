@@ -12,13 +12,13 @@ The version history and releases track for both the **au-client-server-skeleton*
   <tr>
     <td><a href="#master">master</a></td>
     <td>1.0.0</td>
-    <td>[au-client-server-skeleton](https://github.com/jet3723/au-client-server-skeleton) [au-client-skeleton](https://github.com/jet3723/au-client-skeleton)</td>
+    <td><a href="https://github.com/jet3723/au-client-server-skeleton">au-client-server-skeleton</a> <a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
     <td>Basic Aurelia Client and Basic Node JS Server</td>
   </tr>
   <tr>
     <td><a href="#master">master</a></td>
     <td>1.1.0</td>
-    <td>[au-client-server-skeleton](https://github.com/jet3723/au-client-server-skeleton) [au-client-skeleton](https://github.com/jet3723/au-client-skeleton)</td>
+    <td><a href="https://github.com/jet3723/au-client-server-skeleton">au-client-server-skeleton</a> <a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
     <td>Basic Aurelia Client and Node JS Server integrated with Gulp</td>
   </tr>
   <tr>
@@ -29,7 +29,7 @@ The version history and releases track for both the **au-client-server-skeleton*
   <tr>
     <td><a href="#application-runner">application-runner</a></td>
     <td></td>
-    <td>[au-client-skeleton](https://github.com/jet3723/au-client-skeleton)</td>
+    <td><a href="https://github.com/jet3723/au-client-skeleton">au-client-skeleton</a></td>
     <td>The branch used for development of the Application Runner.</td>
   </tr>
 </table>
