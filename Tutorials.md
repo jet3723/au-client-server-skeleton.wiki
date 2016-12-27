@@ -7,7 +7,7 @@
 
 ### Planned Tutorials
 - UI Spiff Up  -- In Progress
-  * Build a Tutorial Runner
+  * Build an [Application Runner](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Runner-Tutorial)
     - Web Service API Tutorial
     - [Web Application Authentication](https://github.com/jet3723/au-client-server-skeleton/wiki/Web-Application-Authentication-using-Google-Sign-In)
     - Remote Server Configuration
