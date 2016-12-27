@@ -5,6 +5,8 @@
 
 - [A Deeper Look At the Server](https://github.com/jet3723/au-client-server-skeleton/wiki/A-Deeper-Look-At-The-Server) is a discussion the server code, what each piece does, and the purpose it serves. This tutorial is writing in conjunction with the **withgulp** branch or the **master v1.1.0** branch
 
+- [Application Runner](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Runner-Tutorial) is the next enhancement in this tutorial series. An application will be built that allows multiple single page applications to be run from a navigation menu. This tutorial incorporates the [Client Server Skeleton](https://github.com/jet3723/au-client-server-skeleton) as the initial tutorial being run by the Application Runner.
+
 ### Planned Tutorials
 - UI Spiff Up  -- In Progress
   * Build an [Application Runner](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Runner-Tutorial)
