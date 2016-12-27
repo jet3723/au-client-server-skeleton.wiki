@@ -209,4 +209,4 @@ This code defines a column into which is placed a router view. What is a router 
 Now I have an Application Runner. I think it is easy to see how this will easily be extended by adding additional Aurelia Client modules and adding them to the Application Runner router. These applications can do just about anything including interacting with a backend service. Aurelia is an incredibly rich framework and I have barely scratched the surface of what is possible. Hopefully additional tutorials will probe the depths even further.
 
 ## References
-Here is a [youtube video](https://www.youtube.com/watch?v=NtB1caiNvaU) that appears to be a live code of the official [Aurelia Skeleton App](https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Runner-Tutorial/_edit).
+Here is a [youtube video](https://www.youtube.com/watch?v=NtB1caiNvaU) that appears to be a live code of the official [Aurelia Skeleton App](https://github.com/aurelia/skeleton-navigation).
