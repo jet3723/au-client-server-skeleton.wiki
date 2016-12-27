@@ -205,4 +205,5 @@ Look at the following code:
 This code defines a column into which is placed a router view. What is a router view? A router view is the HTML and CSS generated when a page within the router is activated. So in this case the router view will be either the **overview** or **clientserver** application HTML and CSS. And it will be displayed in a column to the right of the navigation column.
 
 
-
+## Summary
+Now I have an Application Runner. I think it is easy to see how this will easily be extended by adding additional Aurelia Client modules and adding them to the Application Runner router. These applications can do just about anything including interacting with a backend service. Aurelia is an incredibly rich framework and I have barely scratched the surface of what is possible. Hopefully additional tutorials will probe the depths even further.
