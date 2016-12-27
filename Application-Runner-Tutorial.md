@@ -55,3 +55,12 @@ Create the files **src/overview.html** and **src/overview.js**. For the file **s
              <li><a href="https://github.com/jet3723/au-client-server-skeleton/wiki/Application-Description" target="_blank">Client Server Skeleton</a></li>
           </ul>
       </template>
+
+For the file **src/overview.js** the code simply defines a class that doesn't do anything.
+
+      // The Overview class that currently doesn't require any behaviors to be defined.
+      export class Overview {
+        constructor() {
+        }
+      }
+
