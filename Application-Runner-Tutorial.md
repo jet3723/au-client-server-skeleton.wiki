@@ -8,6 +8,7 @@ The Application Runners goals are these:
 - Use the [Client Server Skeleton](https://github.com/jet3723/au-client-server-skeleton) as the second application within the Application Runner.
 
 This is the application that we are going for:
+<a name="snapshot"></a>
 ![Application Runner](https://github.com/jet3723/au-client-skeleton/blob/application-runner/doc/apprunner.png)
 
 ## Details
@@ -63,4 +64,60 @@ For the file **src/overview.js** the code simply defines a class that doesn't do
         constructor() {
         }
       }
+
+
+#### Create the Application Runner
+Now to the fun stuff! Since I no longer have the files **src/app.html** and **src/app.js** its time to create some new ones. After all this is THE application runner code. This is what is run when a browser loads the file **index.html**. 
+
+Reviewing the look and feel pictured by the (application snapshot)[#snapshot] the following page attributes can be observed. First there is a nice page header that takes up the entire width of the page. Below that there are two columns, one for application navigation (selecting tutorials to run), the second for the content of the running tutorial. Notice how the navigation column and tutorial content sections take up the entire height of the browser window below the header.
+
+The tutorials depicted in the snapshot show the **Overview** tutorial and the **Client Server** tutorial. There is kind of a chicken and egg problem when it comes to describing the application. Since I know what I want the application to look like I could begin by describing the HTML and CSS used to create the page. However, there is some missing information regarding how to determine what applications are available for running. I'm not sure how to represent the applications in the HTML. This information should and does come from the model so I will begin by describing the application model contained in the file **src/app.js**. If I were to recommend a path to follow I would recommend always starting with the model. Once the model is complete then the look and feel issues can be hammered out.
+
+Create the file **src/app.js**. Looking at the snapshot the only data it appears we need from the application is "what applications are available to run" -- as represented by the information in the navigation column. We know that once a user selects an application the running application data will show up in the content column. So the Application Runner isn't providing this information.
+
+Let's start by creating an empty application **src/app.js**.
+
+      export class App {
+         constructor() {
+         }
+      }
+
+Now since this is an Aurelia application I will use the [Aurelia Routing](http://aurelia.io/hub.html#/doc/article/aurelia/router/latest/router-configuration) services to select the application to run based upon user input.
+
+The terminology for this step is "setting up a router".  I want to setup an Aurelia router that knows about my applications (**overview** and **cskel**). It turns out that this is pretty simple to do. Add the following code to **src/app.js**:
+
+        configureRouter(config, router) {
+          config.map([
+             { route: ['', 'overview'], name: 'overview',       moduleId: 'overview',       nav: true, title: 'Overview'},
+             { route: 'cskel', name: 'cskel',  moduleId: 'cskel/cskel',  nav: true, title: 'Client Server'}
+          ]);
+
+          // Save the router as this is used to configure the navigation bar in app.html
+          this.router = router;
+        }
+
+The name of the function **configureRouter** is a well known function that Aurelia will call if a class has this function. The router configuration and router objects are passed as input to the function. The configuration holds a map object that my class will initialize. So I have initialized the map to have two routes, one for the **overview** application and one for the **client server** application. Lastly I keep a reference to the router that was given to the Application class. This will be used by the HTML when trying to understand what objects should be displayed in the navigation column.
+
+To get a more detailed understanding of the router within Aurelia you should review the [Aurelia Routing](http://aurelia.io/hub.html#/doc/article/aurelia/router/latest/router-configuration) documentation.
+
+So the final **src/app.js** file looks like the following:
+
+      export class App {
+        constructor() {
+        }
+      
+        // Configure the router to add the Overview application and Client Server Skeleton application.
+        configureRouter(config, router) {
+          config.map([
+            { route: ['', 'overview'], name: 'overview',       moduleId: 'overview',       nav: true, title: 'Overview'},
+            { route: 'cskel', name: 'cskel',  moduleId: 'cskel/cskel',  nav: true, title: 'Client Server'}
+          ]);
+       
+          // Save the router as this is used to configure the navigation bar in app.html
+          this.router = router;
+        }
+      }
+
+The Application Runner's model is now complete. Time to create the HTML for the Application Runner.
+
 
