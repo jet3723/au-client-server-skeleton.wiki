@@ -11,6 +11,11 @@ This is the application that we are going for:
 <a name="snapshot"></a>
 ![Application Runner](https://github.com/jet3723/au-client-skeleton/blob/application-runner/doc/apprunner.png)
 
+
+## Running Demo
+I've just installed a running demo -- hopefully it will run for you: http://138.197.9.105:7000
+
+
 ## Details
 The Application Runner is a migration from a single page application into one that will be used to run a number of applications. The starting point for this application is [Client Server Skeleton](https://github.com/jet3723/au-client-server-skeleton). The following documents the steps used in creating the Application Runner.
 
